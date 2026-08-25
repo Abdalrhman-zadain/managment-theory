@@ -470,6 +470,7 @@ export default function App() {
               onUpdateGoals={setSmartGoals}
               currency={currency}
               language={language}
+              thirdsBreakdown={thirds}
             />
           </div>
         )}
@@ -606,13 +607,16 @@ export default function App() {
       <FinancialReportModal
         isOpen={isReportOpen}
         onClose={() => setIsReportOpen(false)}
+        totalIncome={totalIncome}
         incomeSources={incomeSources}
         transactions={transactions}
         obligations={obligations}
         investments={investments}
         debts={debts}
+        smartGoals={smartGoals}
         subBudgets={subBudgets}
         recurringBills={recurringBills}
+        rulesAudit={rulesAudit}
         currency={currency}
         language={language}
       />

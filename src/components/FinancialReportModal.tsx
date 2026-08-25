@@ -22,6 +22,9 @@ import {
   ObligationItem, 
   InvestmentAsset, 
   DebtItem, 
+  PersonalSubBudget,
+  RecurringBill,
+  SmartGoal,
   CurrencyCode 
 } from '../types';
 import { TRANSLATIONS } from '../constants/translations';
@@ -36,6 +39,9 @@ interface FinancialReportModalProps {
   obligations: ObligationItem[];
   investments: InvestmentAsset[];
   debts: DebtItem[];
+  smartGoals?: SmartGoal[];
+  subBudgets?: PersonalSubBudget[];
+  recurringBills?: RecurringBill[];
   rulesAudit: {
     score: number;
     compliantCount: number;
@@ -55,6 +61,9 @@ export const FinancialReportModal: React.FC<FinancialReportModalProps> = ({
   obligations,
   investments,
   debts,
+  smartGoals = [],
+  subBudgets = [],
+  recurringBills = [],
   rulesAudit,
   currency,
   language,
@@ -322,6 +331,49 @@ export const FinancialReportModal: React.FC<FinancialReportModalProps> = ({
               </div>
             </div>
           </div>
+
+          {/* SMART Goals & Targets Summary */}
+          {smartGoals.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-[#1a1a1a] tracking-tight flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-rose-500" />
+                  <span>{language === 'ar' ? 'الأهداف المالية الذكية (SMART Goals)' : 'SMART Financial Goals'}</span>
+                </h3>
+                <span className="text-xs text-gray-500 font-medium">
+                  {smartGoals.filter(g => g.isCompleted).length} / {smartGoals.length} {language === 'ar' ? 'مكتمل' : 'Achieved'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {smartGoals.slice(0, 4).map((goal) => {
+                  const pct = Math.min(100, Math.round((goal.currentAmount / goal.targetAmount) * 100));
+                  return (
+                    <div key={goal.id} className="p-3 bg-gray-50 border border-gray-200 rounded-xl space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold text-[#1a1a1a] truncate max-w-[160px]">{goal.title}</span>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
+                          goal.isCompleted ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'
+                        }`}>
+                          {pct}%
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                        <div 
+                          className={`h-full rounded-full ${goal.isCompleted ? 'bg-emerald-500' : 'bg-rose-500'}`} 
+                          style={{ width: `${pct}%` }} 
+                        />
+                      </div>
+                      <div className="flex items-center justify-between text-[10px] text-gray-500">
+                        <span>{formatCurrency(goal.currentAmount, currency, language)} / {formatCurrency(goal.targetAmount, currency, language)}</span>
+                        <span>{goal.targetMonths} {language === 'ar' ? 'شهر' : 'mo'}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* 6 Golden Rules Audit Summary */}
           <div className="space-y-2">
