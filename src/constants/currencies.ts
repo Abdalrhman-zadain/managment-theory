@@ -1,0 +1,68 @@
+import { CurrencyCode, CurrencyInfo } from '../types';
+
+export const CURRENCIES: Record<CurrencyCode, CurrencyInfo> = {
+  JOD: {
+    code: 'JOD',
+    symbolAr: 'د.أ',
+    symbolEn: 'JOD',
+    nameAr: 'دينار أردني',
+    nameEn: 'Jordanian Dinar',
+    rateToUSD: 1.41,
+  },
+  USD: {
+    code: 'USD',
+    symbolAr: '$',
+    symbolEn: '$',
+    nameAr: 'دولار أمريكي',
+    nameEn: 'US Dollar',
+    rateToUSD: 1.0,
+  },
+  SAR: {
+    code: 'SAR',
+    symbolAr: 'ر.س',
+    symbolEn: 'SAR',
+    nameAr: 'ريال سعودي',
+    nameEn: 'Saudi Riyal',
+    rateToUSD: 0.27,
+  },
+  AED: {
+    code: 'AED',
+    symbolAr: 'د.إ',
+    symbolEn: 'AED',
+    nameAr: 'درهم إماراتي',
+    nameEn: 'UAE Dirham',
+    rateToUSD: 0.27,
+  },
+  KWD: {
+    code: 'KWD',
+    symbolAr: 'د.ك',
+    symbolEn: 'KWD',
+    nameAr: 'دينار كويتي',
+    nameEn: 'Kuwaiti Dinar',
+    rateToUSD: 3.25,
+  },
+  EGP: {
+    code: 'EGP',
+    symbolAr: 'ج.م',
+    symbolEn: 'EGP',
+    nameAr: 'جنيه مصري',
+    nameEn: 'Egyptian Pound',
+    rateToUSD: 0.021,
+  },
+  EUR: {
+    code: 'EUR',
+    symbolAr: '€',
+    symbolEn: '€',
+    nameAr: 'يورو',
+    nameEn: 'Euro',
+    rateToUSD: 1.08,
+  },
+  GBP: {
+    code: 'GBP',
+    symbolAr: '£',
+    symbolEn: '£',
+    nameAr: 'جنيه إسترليني',
+    nameEn: 'British Pound',
+    rateToUSD: 1.28,
+  },
+};

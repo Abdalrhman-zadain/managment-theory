@@ -1,0 +1,6 @@
+{
+  "name": "Thuluth - Rule of Thirds Financial Dashboard",
+  "description": "A smart financial and budgeting dashboard applying the Rule of Thirds (نظام الأثلاث) to allocate income into Personal, Obligations, and Investment buckets with real-time tracking, rule guardrails, and wealth analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
