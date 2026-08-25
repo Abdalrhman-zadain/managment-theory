@@ -1,4 +1,15 @@
-import { IncomeSource, Transaction, InvestmentAsset, ObligationItem, DebtItem, PersonalSubBudget, RecurringBill, SmartGoal } from '../types';
+import { 
+  IncomeSource, 
+  Transaction, 
+  InvestmentAsset, 
+  ObligationItem, 
+  DebtItem, 
+  PersonalSubBudget, 
+  RecurringBill, 
+  SmartGoal,
+  LifeDomainAssessment,
+  HolisticLifeGoal
+} from '../types';
 
 export const INITIAL_INCOME_SOURCES: IncomeSource[] = [
   {
@@ -372,6 +383,288 @@ export const INITIAL_SMART_GOALS: SmartGoal[] = [
     targetDeadline: '2026-06-30',
     isCompleted: true,
     completedDate: '2026-06-25',
+  },
+];
+
+export const INITIAL_LIFE_ASSESSMENTS: LifeDomainAssessment[] = [
+  {
+    domain: 'health_wellness',
+    satisfactionScore: 7,
+    priorityLevel: 'high',
+    currentStatusNote: 'ممارسة المشي 3 مرات أسبوعياً، بحاجة لتحسين جودة النوم والفحص الطبي السنوي.',
+  },
+  {
+    domain: 'career_education',
+    satisfactionScore: 8,
+    priorityLevel: 'high',
+    currentStatusNote: 'أداء وظيفي جيد، جاري العمل على نيل شهادة مهنية لزيادة الدخل.',
+  },
+  {
+    domain: 'relationships_family',
+    satisfactionScore: 8,
+    priorityLevel: 'medium',
+    currentStatusNote: 'علاقات أسرية متينة، تخصيص عشاء أسبوعي دوري ولقاءات منتظمة.',
+  },
+  {
+    domain: 'financial_stability',
+    satisfactionScore: 7,
+    priorityLevel: 'high',
+    currentStatusNote: 'الالتزام الصارم بنظام الأثلاث، بناء صندوق الطوارئ وخفض الديون تدريجياً.',
+  },
+  {
+    domain: 'personal_development',
+    satisfactionScore: 7,
+    priorityLevel: 'medium',
+    currentStatusNote: 'قراءة كتاب شهرياً في الإدارة وتطوير الذات.',
+  },
+  {
+    domain: 'spirituality_religion',
+    satisfactionScore: 9,
+    priorityLevel: 'high',
+    currentStatusNote: 'المحافظة على الصلوات والأذكار اليومية وراحة القلب والضمير.',
+  },
+  {
+    domain: 'social_community',
+    satisfactionScore: 6,
+    priorityLevel: 'medium',
+    currentStatusNote: 'إخراج الصدقات بانتظام، الرغبة في زيادة ساعات العمل التطوعي.',
+  },
+  {
+    domain: 'home_lifestyle',
+    satisfactionScore: 7,
+    priorityLevel: 'low',
+    currentStatusNote: 'بيئة منزلية هادئة ونظيفة، الرغبة في تنظيم ركن العمل والدراسة.',
+  },
+  {
+    domain: 'travel_adventure',
+    satisfactionScore: 6,
+    priorityLevel: 'medium',
+    currentStatusNote: 'التخطيط لرحلة استجمام وعمرة مع الأسرة قريباً.',
+  },
+  {
+    domain: 'technology_digital',
+    satisfactionScore: 8,
+    priorityLevel: 'low',
+    currentStatusNote: 'الاستفادة من تطبيقات الإنتاجية والذكاء الاصطناعي مع تقليل وقت الشاشات ليلاً.',
+  },
+  {
+    domain: 'legal_legacy',
+    satisfactionScore: 5,
+    priorityLevel: 'high',
+    currentStatusNote: 'بحاجة لتوثيق وصية مكتوبة وتحديث سجل الأصول والالتزامات.',
+  },
+  {
+    domain: 'environmental_stewardship',
+    satisfactionScore: 7,
+    priorityLevel: 'low',
+    currentStatusNote: 'الترشيد في استهلاك المياه والكهرباء والحد من الهدر الغذائي.',
+  },
+];
+
+export const INITIAL_HOLISTIC_GOALS: HolisticLifeGoal[] = [
+  {
+    id: 'holistic-1',
+    domain: 'health_wellness',
+    title: 'الفحص الطبي الشامل واللياقة البدنية المستمرة',
+    description: 'إجراء الفحوصات الطبية الدورية وممارسة 10,000 خطوة يومياً مع جدول نوم صحي (7-8 ساعات).',
+    actionSteps: [
+      'حجز موعد فحص شامل سنوي وتحاليل دم',
+      'المشي اليومي واستخدام تطبيق تتبع النشاط',
+      'وقف استخدام الشاشات قبل النوم بساعة واحدة'
+    ],
+    financialCostMonthly: 15.00,
+    linkedThird: 'personal',
+    targetDate: '2026-12-31',
+    isCompleted: false,
+    satisfactionImpact: 2,
+    keyBenefits: 'زيادة الطاقة اليومية، الوقاية الصحية، وتخفيض النفقات الطبية الطارئة.',
+  },
+  {
+    id: 'holistic-2',
+    domain: 'career_education',
+    title: 'نيل شهادة تخصصية متقدمة لرفع الدخل 25%',
+    description: 'استكمال دورة تدريبية مهنية معتمدة لتعزيز القيمة التنافسية في العمل وفتح مصادر دخل إضافية.',
+    actionSteps: [
+      'التسجيل في برنامج الشهادة المهنية',
+      'تخصيص 4 ساعات دراسة أسبوعياً',
+      'اجتياز الامتحان النهائي وتحديث السيرة الذاتية'
+    ],
+    financialCostMonthly: 25.00,
+    linkedThird: 'personal',
+    targetDate: '2026-09-30',
+    isCompleted: false,
+    satisfactionImpact: 3,
+    keyBenefits: 'ترقية وظيفية، زيادة القوة التفاوضية، ورفع دخل الأثلاث الشهري.',
+  },
+  {
+    id: 'holistic-3',
+    domain: 'financial_stability',
+    title: 'إتمام صندوق الأمان المالي وسداد بطاقة الائتمان',
+    description: 'تأمين 3 أشهر من النفقات الأساسية وتصفية أي ديون استهلاكية وفق قواعد الأثلاث الـ 6.',
+    actionSteps: [
+      'توجيه فائض الالتزامات لدفعة بطاقة الائتمان',
+      'تجميد الديون الاستهلاكية فوراً',
+      'إيداع فائض الأمان في حساب طوارئ منفصل'
+    ],
+    financialCostMonthly: 45.00,
+    linkedThird: 'obligations',
+    targetDate: '2026-10-31',
+    isCompleted: false,
+    satisfactionImpact: 3,
+    keyBenefits: 'تصفير الفوائد البنكية، راحة بال عميقة، وحماية كاملة للأسرة.',
+  },
+  {
+    id: 'holistic-4',
+    domain: 'relationships_family',
+    title: 'جلسة عائلية أسبوعية وتواصل مستمر مع الوالدين',
+    description: 'تخصيص وقت نوعي خالٍ من المشتتات مع العائلة وزيارة أو اتصال يومي بالوالدين والأرحام.',
+    actionSteps: [
+      'تثبيت عشاء عائلي مساء كل يوم جمعة',
+      'مكالمة هاتفية يومية للاطمئنان على الوالدين',
+      'نشاط ترفيهي أو رحلة قصيرة شهرياً'
+    ],
+    financialCostMonthly: 20.00,
+    linkedThird: 'personal',
+    targetDate: '2026-12-31',
+    isCompleted: false,
+    satisfactionImpact: 2,
+    keyBenefits: 'تعزيز الروابط الأسرية، السعادة النفسية، وبر الوالدين.',
+  },
+  {
+    id: 'holistic-5',
+    domain: 'personal_development',
+    title: 'قراءة 12 كتاباً وتطوير عادة الكتابة والتأمل',
+    description: 'قراءة كتاب قيم شهرياً في المال، الإدارة، وعلم النفس وتدوين الدروس المستفادة.',
+    actionSteps: [
+      'تحديد قائمة الكتب الـ 12 للعام',
+      'قراءة 15 صفحة يومياً في الصباح أو المساء',
+      'كتابة ملخص في صفحة واحدة لكل كتاب'
+    ],
+    financialCostMonthly: 10.00,
+    linkedThird: 'personal',
+    targetDate: '2026-12-31',
+    isCompleted: false,
+    satisfactionImpact: 2,
+    keyBenefits: 'توسيع المدارك، اكتساب أفكار إبداعية، وتحسين اتخاذ القرارات.',
+  },
+  {
+    id: 'holistic-6',
+    domain: 'spirituality_religion',
+    title: 'الورد القرآني اليومي والخشوع في الصلوات',
+    description: 'تخصيص وقت يومي لتلاوة وتدبر القرآن الكريم، والمحافظة على أذكار الصباح والمساء والصدقة.',
+    actionSteps: [
+      'قراءة جزء أو حزب يومياً بعد صلاة الفجر',
+      'المحافظة على أذكار الصباح والمساء',
+      'جلسة تفكر ودعاء أسبوعية'
+    ],
+    financialCostMonthly: 0.00,
+    linkedThird: 'none',
+    targetDate: '2026-12-31',
+    isCompleted: false,
+    satisfactionImpact: 3,
+    keyBenefits: 'سكينة القلب، البركة في الرزق والوقت، وتوازن النفس الداخلي.',
+  },
+  {
+    id: 'holistic-7',
+    domain: 'social_community',
+    title: 'المشاركة في مبادرة تطوعية ودعم الأسر المحتاجة',
+    description: 'المساهمة بـ 4 ساعات شهرياً في العمل التطوعي وتقديم صدقة جارية تترك أثراً مستداماً.',
+    actionSteps: [
+      'الانضمام لجمعية خيرية أو مبادرة مجتمعية معتمدة',
+      'تخصيص جزء شهري للصدقات المنتظمة',
+      'مشاركة الخبرة المهنية كمرشد وموجه للشباب'
+    ],
+    financialCostMonthly: 15.00,
+    linkedThird: 'personal',
+    targetDate: '2026-12-31',
+    isCompleted: false,
+    satisfactionImpact: 2,
+    keyBenefits: 'إحداث أثر اجتماعي ملموس، زرع العطاء، وشعور الامتنان العميق.',
+  },
+  {
+    id: 'holistic-8',
+    domain: 'home_lifestyle',
+    title: 'تنظيم وتحديث بيئة العمل المنزلي (Home Office)',
+    description: 'ترتيب وتنظيم مساحة مريحة ومريحة بصرياً في المنزل تعزز الإنتاجية والتركيز.',
+    actionSteps: [
+      'التخلص من الأغراض الزائدة (Decluttering)',
+      'توفير إضاءة مريحة للعين وكرسي مريح',
+      'إضافة نباتات خضراء لتنقية الأجواء'
+    ],
+    financialCostMonthly: 10.00,
+    linkedThird: 'personal',
+    targetDate: '2026-08-31',
+    isCompleted: true,
+    satisfactionImpact: 1,
+    keyBenefits: 'بيئة معيشة هادئة ومحفزة على الإبداع والإنتاج العالي.',
+  },
+  {
+    id: 'holistic-9',
+    domain: 'travel_adventure',
+    title: 'رحلة عمرة واستجمام طبيعي مع الأسرة',
+    description: 'الادخار لرحلة تجمع بين الروحانية وتجديد النشاط والتعرف على أماكن جديدة.',
+    actionSteps: [
+      'تخصيص بند ادخار مخصص في الثلث الشخصي',
+      'حجز تذاكر الطيران والإقامة في موسم اقتصادي',
+      'وضع برنامج للأنشطة والاسترخاء الأسري'
+    ],
+    financialCostMonthly: 20.00,
+    linkedThird: 'personal',
+    targetDate: '2026-11-30',
+    isCompleted: false,
+    satisfactionImpact: 2,
+    keyBenefits: 'تجديد الطاقة النفسية، توطيد العلاقات، وتوسيع آفاق التجارب.',
+  },
+  {
+    id: 'holistic-10',
+    domain: 'technology_digital',
+    title: 'تطبيق الديتوكس الرقمي وإتقان أدوات الذكاء الاصطناعي',
+    description: 'تقليل استهلاك السوشيال ميديا وتوظيف أدوات الذكاء الاصطناعي لاختصار ساعات العمل.',
+    actionSteps: [
+      'تحديد حد أقصى 45 دقيقة يومياً لتطبيقات التواصل',
+      'تعلم أتمتة المهام اليومية باستخدام نماذج الذكاء الاصطناعي',
+      'تفعيل يوم بدون شاشات ترفيهية شهرياً (Digital Sabbath)'
+    ],
+    financialCostMonthly: 0.00,
+    linkedThird: 'none',
+    targetDate: '2026-12-31',
+    isCompleted: false,
+    satisfactionImpact: 2,
+    keyBenefits: 'استعادة التركيز العميق، حماية الصحة العقلية، ومضاعفة الإنتاجية.',
+  },
+  {
+    id: 'holistic-11',
+    domain: 'legal_legacy',
+    title: 'توثيق الوصية الشرعية وسجل الأصول والديون',
+    description: 'كتابة وتوثيق الوصية الشرعية وحفظ بيانات الحسابات والأصول والأمانات في مكان آمن.',
+    actionSteps: [
+      'صياغة وثيقة الوصية الشرعية ومراجعتها',
+      'إعداد سجل مشفر بالحقوق المالية والأصول والالتزامات',
+      'إعلام شخص موثوق بمكان الوثائق الهامة'
+    ],
+    financialCostMonthly: 0.00,
+    linkedThird: 'none',
+    targetDate: '2026-07-31',
+    isCompleted: true,
+    satisfactionImpact: 3,
+    keyBenefits: 'حفظ الحقوق والواجبات، أداء الواجب الشرعي، وحماية مستقبل الأسرة.',
+  },
+  {
+    id: 'holistic-12',
+    domain: 'environmental_stewardship',
+    title: 'ترشيد استهلاك الطاقة وتصفير الهدر الغذائي',
+    description: 'تبني عادات استهلاك مستدامة تحد من الفواتير المنزلية وتحافظ على البيئة والموارد.',
+    actionSteps: [
+      'تركيب مصابيح موفرة للطاقة ومراقبة فواتير الكهرباء',
+      'التخطيط المسبق لقائمة الوجبات لمنع تلف الطعام',
+      'استخدام أكياس وقوارير قابلة لإعادة الاستخدام'
+    ],
+    financialCostMonthly: 0.00,
+    linkedThird: 'none',
+    targetDate: '2026-12-31',
+    isCompleted: false,
+    satisfactionImpact: 1,
+    keyBenefits: 'تقليل فواتير الخدمات، الحفاظ على النعمة، ونمط حياة نظيف ومسؤول.',
   },
 ];
 

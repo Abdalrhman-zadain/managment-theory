@@ -21,6 +21,91 @@ export const TRANSLATIONS = {
     devSpecTab: 'مواصفات Prisma & NestJS',
     financialReportTab: 'تقرير الأداء المالي (PDF)',
     smartGoalsTab: 'الأهداف الذكية SMART',
+    lifeDomainsTab: 'أبعاد الحياة الـ 12',
+
+    // 12 Key Aspects of Life (Life Wheel & Holistic Domains)
+    lifeDomains: {
+      title: 'أبعاد الحياة الـ 12 (12 Key Aspects of Life)',
+      subtitle: 'تحديد الأهداف ليس مقتصراً على المال أو العمل؛ بل رؤية شمولية متكاملة لجميع جوانب حياتك وتناغمها مع قيمك وأولوياتك',
+      introQuote: 'وضع الأهداف في أبعاد الحياة المختلفة يمنحك الوضوح والتوازن ويمنع إهمال أي جانب حيوي من رحلتك الإنسانية والمالية.',
+      tipBanner: 'تذكر: ليس عليك العمل على جميع الأبعاد الـ 12 دفعة واحدة. ابدأ بما هو أكثر إلحاحاً وأهمية في فصلك الحالي من الحياة، وتوسع تدريجياً.',
+      balanceScore: 'مؤشر التوازن الشامل (Life Balance Index)',
+      totalDomains: '12 بُعداً حياتياً',
+      highPriority: 'أولوية عاجلة',
+      mediumPriority: 'أولوية متوسطة',
+      lowPriority: 'مستقر ومتوازن',
+      satisfactionLabel: 'مستوى الرضا الحالي (1-10)',
+      addHolisticGoal: 'إضافة هدف حياة متكامل',
+      linkedThirdVault: 'ارتباط الهدف المالي بالأثلاث',
+      financialCost: 'التكلفة المالية الشهرية',
+      actionSteps: 'خطوات العمل التنفيذية',
+      allDomains: 'جميع الأبعاد',
+      assessmentTab: 'عجلة التقييم والتوازن (Wheel Assessment)',
+      goalsTab: 'خريطة أهداف الأبعاد (Domain Goals)',
+      filterByDomain: 'تصفية حسب البُعد الحياتي',
+      domains: {
+        health_wellness: {
+          name: 'الصحة والعافية (Health & Wellness)',
+          desc: 'اللياقة البدنية، التغذية السليمة، النوم العميق، الفحوصات الدورية، والصحة النفسية.',
+          prompt: 'كيف تعتني بجسدك وطاقتك يومياً؟'
+        },
+        career_education: {
+          name: 'المسار المهني والتعليم (Career & Education)',
+          desc: 'النمو الوظيفي، الشهادات المهنية، اكتساب مهارات السوق، والتفوق الأكاديمي.',
+          prompt: 'ما المهارة أو المنصب القادم الذي تسعى للوصول إليه؟'
+        },
+        relationships_family: {
+          name: 'العلاقات والأسرة (Relationships & Family)',
+          desc: 'صلة الرحم، التفاهم الأسري، تربية الأبناء، الصداقات الداعمة، والشراكة العاطفية.',
+          prompt: 'كيف تغذي علاقاتك الأكثر أهمية بالمحبة والوقت الجيد؟'
+        },
+        financial_stability: {
+          name: 'الاستقرار المالي (Financial Stability)',
+          desc: 'تطبيق نظام الأثلاث، صندوق الطوارئ، التحرر من الديون، وبناء الأصول المنتجة.',
+          prompt: 'هل تدير تدفقاتك النقدية وفق خطة محكمة تحميك وتبني ثروتك؟'
+        },
+        personal_development: {
+          name: 'التطوير الذاتي (Personal Development)',
+          desc: 'القراءة، إدارة الوقت، الذكاء العاطفي، التفكير النقدي، وتجاوز القيود الفكرية.',
+          prompt: 'ما هو الكتاب أو العادة الإيجابية التي ستطور عقليتك هذا الشهر؟'
+        },
+        spirituality_religion: {
+          name: 'الروحانيات والعبادات (Spirituality & Religion)',
+          desc: 'الصلة بالله، العبادات اليومية، التفكر، صفاء القلب، والسكينة الروحية.',
+          prompt: 'ما هي الورد اليومي والعبادات التي تمنحك السلام الداخلي؟'
+        },
+        social_community: {
+          name: 'الأثر الاجتماعي والعطاء (Social & Community Impact)',
+          desc: 'الزكاة والصدقات، العمل التطوعي، خدمة المجتمع، وترك أثر إيجابي في حياة الآخرين.',
+          prompt: 'كيف تسهم في تحسين مجتمعك ودعم المحتاجين بخبرتك أو مالك؟'
+        },
+        home_lifestyle: {
+          name: 'المنزل ونمط الحياة (Home & Lifestyle)',
+          desc: 'بيئة المعيشة، ترتيب وتنظيم البيت، الهوايات الممتعة، وأسلوب الحياة المريح.',
+          prompt: 'كيف تجعل منزلك واحة للراحة والسكينة والإنتاجية؟'
+        },
+        travel_adventure: {
+          name: 'السفر والتجارب (Travel & Adventure)',
+          desc: 'استكشاف ثقافات جديدة، رحلات الاستجمام، الطبيعة، وتجارب الحياة التي تصنع الذكريات.',
+          prompt: 'ما هي الوجهة أو التجربة التي تتطلع لعيشها قريباً؟'
+        },
+        technology_digital: {
+          name: 'التقنية والحياة الرقمية (Technology & Digital Life)',
+          desc: 'التوازن الرقمي (Digital Detox)، أدوات الإنتاجية، أمان البيانات، والاستفادة من الذكاء الاصطناعي.',
+          prompt: 'هل تخدمك التكنولوجيا أم تشتتك عن أهدافك الحقيقية؟'
+        },
+        legal_legacy: {
+          name: 'التخطيط القانوني والإرث (Legal & Legacy Planning)',
+          desc: 'الوصية، توثيق الحقوق والديون، التأمين المناسب، وبناء إرث قيمي ومالي مستدام.',
+          prompt: 'هل وثقت حقوقك ومسؤولياتك لحماية مستقبلك وأسرتك؟'
+        },
+        environmental_stewardship: {
+          name: 'الاستدامة والبيئة (Environmental Stewardship)',
+          desc: 'الترشيد في الاستهلاك، تقليل الهدر، الحفاظ على الموارد الطبيعية، وعادات العيش المستدام.',
+          prompt: 'كيف تحد من الاستهلاك غير المبرر وتحمي بيئتك ومواردك؟'
+        }
+      }
+    },
 
     // SMART Goals Framework Translations
     smartGoals: {
@@ -319,6 +404,91 @@ export const TRANSLATIONS = {
     devSpecTab: 'Prisma & NestJS Architecture',
     financialReportTab: 'Financial Audit Report (PDF)',
     smartGoalsTab: 'SMART Goals Engine',
+    lifeDomainsTab: '12 Life Domains',
+
+    // 12 Key Aspects of Life (Life Wheel & Holistic Domains)
+    lifeDomains: {
+      title: '12 Key Aspects of Life (Holistic Goal Setting)',
+      subtitle: 'Setting goals isn’t just about money or work. Craft a holistic vision of success balanced across your health, relationships, values, and life environment',
+      introQuote: 'Goal setting across all 12 domains ensures balance, clarity, and purpose, preventing the neglect of any critical part of your journey.',
+      tipBanner: 'Remember: You don’t have to tackle every domain at once. Start with what matters most right now and expand as you grow.',
+      balanceScore: 'Life Balance Index',
+      totalDomains: '12 Life Domains',
+      highPriority: 'High Priority Focus',
+      mediumPriority: 'Moderate Balance',
+      lowPriority: 'Stable & Thriving',
+      satisfactionLabel: 'Current Fulfillment (1-10)',
+      addHolisticGoal: 'Add Holistic Life Goal',
+      linkedThirdVault: 'Linked Thirds Vault',
+      financialCost: 'Monthly Budget Allocated',
+      actionSteps: 'Action Steps & Milestones',
+      allDomains: 'All Domains',
+      assessmentTab: 'Wheel Assessment & Scores',
+      goalsTab: 'Domain Action Roadmap',
+      filterByDomain: 'Filter by Life Aspect',
+      domains: {
+        health_wellness: {
+          name: 'Health & Wellness',
+          desc: 'Physical fitness, clean nutrition, restorative sleep, routine medical checkups, and emotional vitality.',
+          prompt: 'How are you nurturing your body, mental health, and physical stamina daily?'
+        },
+        career_education: {
+          name: 'Career & Education',
+          desc: 'Professional milestones, accreditations, in-demand market skills, and intellectual mastery.',
+          prompt: 'What next milestone or skill will elevate your professional value?'
+        },
+        relationships_family: {
+          name: 'Relationships & Family',
+          desc: 'Kinship ties, quality family time, parenting, nourishing friendships, and romantic partnership.',
+          prompt: 'How are you actively investing time and empathy in your core relationships?'
+        },
+        financial_stability: {
+          name: 'Financial Stability',
+          desc: 'Rule of Thirds execution, emergency buffer, zero consumer debt, and wealth-generating assets.',
+          prompt: 'Are your monthly cash flows governed by a disciplined, multiplying structure?'
+        },
+        personal_development: {
+          name: 'Personal Development',
+          desc: 'Daily reading habits, time mastery, emotional intelligence, critical thinking, and character growth.',
+          prompt: 'Which mindset shift or daily routine will compound your personal growth?'
+        },
+        spirituality_religion: {
+          name: 'Spirituality & Religion',
+          desc: 'Faith, daily prayer/devotion, mindfulness, inner tranquility, and ethical alignment.',
+          prompt: 'What daily spiritual practice anchors your inner peace and moral compass?'
+        },
+        social_community: {
+          name: 'Social & Community Impact',
+          desc: 'Charitable giving (Zakat/Sadaqah), mentoring, community volunteering, and leaving a positive footprint.',
+          prompt: 'How are you sharing your resources and expertise to uplift others?'
+        },
+        home_lifestyle: {
+          name: 'Home & Lifestyle',
+          desc: 'Living environment, decluttering, relaxing spaces, creative hobbies, and harmonious living.',
+          prompt: 'How can your living space become a sanctuary of peace and focus?'
+        },
+        travel_adventure: {
+          name: 'Travel & Adventure',
+          desc: 'Cultural exploration, nature expeditions, rejuvenating retreats, and memorable life experiences.',
+          prompt: 'What horizon or meaningful journey expands your perspective?'
+        },
+        technology_digital: {
+          name: 'Technology & Digital Life',
+          desc: 'Digital detox habits, productivity automation, cybersecurity, and intentional AI tools.',
+          prompt: 'Is technology serving your purpose or draining your attention and time?'
+        },
+        legal_legacy: {
+          name: 'Legal & Legacy Planning',
+          desc: 'Will & estate documentation, contracts, insurance protection, and transgenerational legacy.',
+          prompt: 'Have you safeguarded your rights, family security, and lasting legacy?'
+        },
+        environmental_stewardship: {
+          name: 'Environmental Stewardship',
+          desc: 'Mindful consumption, zero waste habits, energy efficiency, and preserving natural resources.',
+          prompt: 'How are you minimizing waste and honoring planetary resources?'
+        }
+      }
+    },
 
     // SMART Goals Framework Translations
     smartGoals: {

@@ -25,6 +25,8 @@ import {
   PersonalSubBudget,
   RecurringBill,
   SmartGoal,
+  LifeDomainAssessment,
+  HolisticLifeGoal,
   CurrencyCode 
 } from '../types';
 import { TRANSLATIONS } from '../constants/translations';
@@ -42,6 +44,8 @@ interface FinancialReportModalProps {
   smartGoals?: SmartGoal[];
   subBudgets?: PersonalSubBudget[];
   recurringBills?: RecurringBill[];
+  lifeAssessments?: LifeDomainAssessment[];
+  holisticGoals?: HolisticLifeGoal[];
   rulesAudit: {
     score: number;
     compliantCount: number;
@@ -64,6 +68,8 @@ export const FinancialReportModal: React.FC<FinancialReportModalProps> = ({
   smartGoals = [],
   subBudgets = [],
   recurringBills = [],
+  lifeAssessments = [],
+  holisticGoals = [],
   rulesAudit,
   currency,
   language,
@@ -371,6 +377,34 @@ export const FinancialReportModal: React.FC<FinancialReportModalProps> = ({
                     </div>
                   );
                 })}
+              </div>
+            </div>
+          )}
+
+          {/* 12 Life Dimensions Holistic Balance Summary */}
+          {lifeAssessments.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-[#1a1a1a] tracking-tight">
+                  {language === 'ar' ? 'مؤشر توازن أبعاد الحياة الـ 12' : '12 Life Dimensions Holistic Balance Index'}
+                </h3>
+                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                  {Math.round((lifeAssessments.reduce((acc, c) => acc + c.satisfactionScore, 0) / (lifeAssessments.length * 10)) * 100)}% {language === 'ar' ? 'معدل التناغم' : 'Harmony Score'}
+                </span>
+              </div>
+              <div className="p-3 bg-gray-50 border border-gray-200 rounded-xl space-y-2 text-xs">
+                <div className="flex items-center justify-between text-gray-600">
+                  <span>{language === 'ar' ? 'أهداف الأبعاد المنجزة:' : 'Achieved Holistic Goals:'}</span>
+                  <span className="font-bold text-gray-900">
+                    {holisticGoals.filter(g => g.isCompleted).length} / {holisticGoals.length} {language === 'ar' ? 'أهداف' : 'goals'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-gray-600">
+                  <span>{language === 'ar' ? 'الأبعاد ذات الأولوية القصوى:' : 'High Priority Domains:'}</span>
+                  <span className="font-bold text-rose-700">
+                    {lifeAssessments.filter(a => a.priorityLevel === 'high').length} {language === 'ar' ? 'أبعاد تحت التركيز' : 'domains under focus'}
+                  </span>
+                </div>
               </div>
             </div>
           )}

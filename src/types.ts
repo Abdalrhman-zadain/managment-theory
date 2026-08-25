@@ -140,3 +140,39 @@ export interface SmartGoal {
   completedDate?: string;
 }
 
+// 12 Key Aspects of Life (Life Wheel & Holistic Domains)
+export type LifeDomainKey = 
+  | 'health_wellness'
+  | 'career_education'
+  | 'relationships_family'
+  | 'financial_stability'
+  | 'personal_development'
+  | 'spirituality_religion'
+  | 'social_community'
+  | 'home_lifestyle'
+  | 'travel_adventure'
+  | 'technology_digital'
+  | 'legal_legacy'
+  | 'environmental_stewardship';
+
+export interface LifeDomainAssessment {
+  domain: LifeDomainKey;
+  satisfactionScore: number; // 1 to 10
+  priorityLevel: 'high' | 'medium' | 'low';
+  currentStatusNote: string;
+}
+
+export interface HolisticLifeGoal {
+  id: string;
+  domain: LifeDomainKey;
+  title: string;
+  description: string;
+  actionSteps: string[];
+  financialCostMonthly: number;
+  linkedThird: ThirdCategory | 'none';
+  targetDate?: string;
+  isCompleted: boolean;
+  satisfactionImpact: number; // +1 to +3
+  keyBenefits?: string;
+}
+

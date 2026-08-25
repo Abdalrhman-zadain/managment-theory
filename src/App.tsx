@@ -14,7 +14,8 @@ import {
   SlidersHorizontal,
   Calendar,
   FileText,
-  Target
+  Target,
+  Compass
 } from 'lucide-react';
 import { 
   CurrencyCode, 
@@ -26,7 +27,9 @@ import {
   DebtItem,
   PersonalSubBudget,
   RecurringBill,
-  SmartGoal
+  SmartGoal,
+  LifeDomainAssessment,
+  HolisticLifeGoal
 } from './types';
 import { TRANSLATIONS } from './constants/translations';
 import { 
@@ -37,7 +40,9 @@ import {
   INITIAL_DEBTS,
   INITIAL_SUB_BUDGETS,
   INITIAL_RECURRING_BILLS,
-  INITIAL_SMART_GOALS
+  INITIAL_SMART_GOALS,
+  INITIAL_LIFE_ASSESSMENTS,
+  INITIAL_HOLISTIC_GOALS
 } from './constants/initialData';
 import { auditSixRules, calculateThirds } from './lib/formatters';
 
@@ -58,6 +63,7 @@ import { SubBudgetAllocator } from './components/SubBudgetAllocator';
 import { RecurringBillsTracker } from './components/RecurringBillsTracker';
 import { FinancialReportModal } from './components/FinancialReportModal';
 import { SmartGoalsPlanner } from './components/SmartGoalsPlanner';
+import { LifeWheelHolisticGoals } from './components/LifeWheelHolisticGoals';
 
 export default function App() {
   // Language & Currency State
@@ -66,7 +72,7 @@ export default function App() {
 
   // Navigation Tab State
   const [currentNav, setCurrentNav] = useState<
-    'dashboard' | 'income' | 'vaults' | 'smart_goals' | 'debt_planner' | 'sub_budgets' | 'recurring_bills' | 'rules' | 'simulator' | 'transactions'
+    'dashboard' | 'income' | 'vaults' | 'life_domains' | 'smart_goals' | 'debt_planner' | 'sub_budgets' | 'recurring_bills' | 'rules' | 'simulator' | 'transactions'
   >('dashboard');
   const [selectedVaultTab, setSelectedVaultTab] = useState<ThirdCategory>('personal');
 
@@ -111,6 +117,16 @@ export default function App() {
     return saved ? JSON.parse(saved) : INITIAL_SMART_GOALS;
   });
 
+  const [lifeAssessments, setLifeAssessments] = useState<LifeDomainAssessment[]>(() => {
+    const saved = localStorage.getItem('thuluth_life_assessments');
+    return saved ? JSON.parse(saved) : INITIAL_LIFE_ASSESSMENTS;
+  });
+
+  const [holisticGoals, setHolisticGoals] = useState<HolisticLifeGoal[]>(() => {
+    const saved = localStorage.getItem('thuluth_holistic_goals');
+    return saved ? JSON.parse(saved) : INITIAL_HOLISTIC_GOALS;
+  });
+
   // Modals state
   const [isAddTxOpen, setIsAddTxOpen] = useState(false);
   const [txDefaultThird, setTxDefaultThird] = useState<ThirdCategory>('personal');
@@ -151,6 +167,14 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('thuluth_smart_goals', JSON.stringify(smartGoals));
   }, [smartGoals]);
+
+  useEffect(() => {
+    localStorage.setItem('thuluth_life_assessments', JSON.stringify(lifeAssessments));
+  }, [lifeAssessments]);
+
+  useEffect(() => {
+    localStorage.setItem('thuluth_holistic_goals', JSON.stringify(holisticGoals));
+  }, [holisticGoals]);
 
   // Adjust document HTML direction & lang
   useEffect(() => {
@@ -194,6 +218,8 @@ export default function App() {
       setSubBudgets(INITIAL_SUB_BUDGETS);
       setRecurringBills(INITIAL_RECURRING_BILLS);
       setSmartGoals(INITIAL_SMART_GOALS);
+      setLifeAssessments(INITIAL_LIFE_ASSESSMENTS);
+      setHolisticGoals(INITIAL_HOLISTIC_GOALS);
     }
   };
 
@@ -285,6 +311,21 @@ export default function App() {
           >
             <Layers className="w-4 h-4" />
             <span>{language === 'ar' ? 'الأوعية الثلاثة بالتفصيل' : 'The 3 Dedicated Vaults'}</span>
+          </button>
+
+          <button
+            onClick={() => setCurrentNav('life_domains')}
+            className={`flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              currentNav === 'life_domains'
+                ? 'bg-black text-white shadow-xs'
+                : 'text-gray-600 hover:text-black hover:bg-gray-50'
+            }`}
+          >
+            <Compass className="w-4 h-4 text-emerald-500" />
+            <span>{t.lifeDomainsTab}</span>
+            <span className="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.2 rounded-md font-bold">
+              12
+            </span>
           </button>
 
           <button
@@ -463,6 +504,19 @@ export default function App() {
           />
         )}
 
+        {currentNav === 'life_domains' && (
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-xs p-6">
+            <LifeWheelHolisticGoals
+              assessments={lifeAssessments}
+              goals={holisticGoals}
+              onUpdateAssessments={setLifeAssessments}
+              onUpdateGoals={setHolisticGoals}
+              currency={currency}
+              language={language}
+            />
+          </div>
+        )}
+
         {currentNav === 'smart_goals' && (
           <div className="bg-white rounded-2xl border border-gray-200 shadow-xs p-6">
             <SmartGoalsPlanner
@@ -616,6 +670,8 @@ export default function App() {
         smartGoals={smartGoals}
         subBudgets={subBudgets}
         recurringBills={recurringBills}
+        lifeAssessments={lifeAssessments}
+        holisticGoals={holisticGoals}
         rulesAudit={rulesAudit}
         currency={currency}
         language={language}
