@@ -1,4 +1,4 @@
-import { IncomeSource, Transaction, InvestmentAsset, ObligationItem } from '../types';
+import { IncomeSource, Transaction, InvestmentAsset, ObligationItem, DebtItem, PersonalSubBudget, RecurringBill } from '../types';
 
 export const INITIAL_INCOME_SOURCES: IncomeSource[] = [
   {
@@ -180,3 +180,126 @@ export const INITIAL_INVESTMENTS: InvestmentAsset[] = [
     yieldPercent: 30.0,
   },
 ];
+
+export const INITIAL_DEBTS: DebtItem[] = [
+  {
+    id: 'debt-1',
+    name: 'متبقي بطاقة ائتمانية (Credit Card Balance)',
+    totalBalance: 280.00,
+    currentBalance: 120.00,
+    interestRate: 18.0,
+    minimumPayment: 15.00,
+    dueDateDay: 25,
+    creditor: 'البنك التجاري (Commercial Bank)',
+    notes: 'الهدف الأول في استراتيجية كرة الثلج (أصغر رصيد)',
+    dateCreated: '2024-01-10',
+  },
+  {
+    id: 'debt-2',
+    name: 'قسط جهاز حاسوب واشتراك أجهزة (Tech Installment)',
+    totalBalance: 320.00,
+    currentBalance: 180.00,
+    interestRate: 0.0,
+    minimumPayment: 20.00,
+    dueDateDay: 5,
+    creditor: 'متجر الإلكترونيات',
+    notes: 'قسط تقسيط بدون فوائد متبقي 9 أشهر',
+    dateCreated: '2024-03-01',
+  },
+  {
+    id: 'debt-3',
+    name: 'قرض شخصي متبقي (Personal Loan Balance)',
+    totalBalance: 850.00,
+    currentBalance: 460.00,
+    interestRate: 7.5,
+    minimumPayment: 25.00,
+    dueDateDay: 1,
+    creditor: 'البنك الإسلامي (Islamic Bank)',
+    notes: 'تطبيق القاعدة 4 لتسريع سداده وتصفية الالتزام',
+    dateCreated: '2023-11-15',
+  },
+];
+
+export const INITIAL_SUB_BUDGETS: PersonalSubBudget[] = [
+  {
+    id: 'sub-1',
+    categoryKey: 'food',
+    customName: 'أكل وشرب وبقالة وتموين',
+    monthlyCap: 55.00,
+  },
+  {
+    id: 'sub-2',
+    categoryKey: 'clothing',
+    customName: 'ملابس واحتياجات مظهرية',
+    monthlyCap: 25.00,
+  },
+  {
+    id: 'sub-3',
+    categoryKey: 'hobbies',
+    customName: 'تطوير ذات وهوايات وكتب',
+    monthlyCap: 20.00,
+  },
+  {
+    id: 'sub-4',
+    categoryKey: 'entertainment',
+    customName: 'ترفيه ومقاهي واشتراكات',
+    monthlyCap: 16.66,
+  },
+];
+
+export const INITIAL_RECURRING_BILLS: RecurringBill[] = [
+  {
+    id: 'bill-1',
+    name: 'مساهمة إيجار السكن (Apartment Rent)',
+    amount: 60.00,
+    dueDay: 1,
+    category: 'rent',
+    isPaid: true,
+    paidDate: new Date().toISOString().split('T')[0],
+    autoPay: true,
+    notes: 'يُخصم تلقائياً من ثلث الالتزامات أول الشهر',
+  },
+  {
+    id: 'bill-2',
+    name: 'فاتورة الكهرباء والماء (Utilities)',
+    amount: 15.00,
+    dueDay: 12,
+    category: 'utilities',
+    isPaid: true,
+    paidDate: new Date(Date.now() - 5 * 86400000).toISOString().split('T')[0],
+    autoPay: false,
+    notes: 'شركة الكهرباء والمياه الوطنية',
+  },
+  {
+    id: 'bill-3',
+    name: 'اشتراك الإنترنت المنزلي والألياف (Fiber Internet)',
+    amount: 7.00,
+    dueDay: 18,
+    category: 'utilities',
+    isPaid: true,
+    paidDate: new Date(Date.now() - 3 * 86400000).toISOString().split('T')[0],
+    autoPay: true,
+    notes: 'باقة إنترنت غير محدود',
+  },
+  {
+    id: 'bill-4',
+    name: 'قسط تسديد البطاقة الائتمانية (Credit Card Due)',
+    amount: 15.00,
+    dueDay: 25,
+    category: 'loans',
+    isPaid: false,
+    autoPay: false,
+    notes: 'الحد الأدنى للسداد + أي فائض متاح',
+  },
+  {
+    id: 'bill-5',
+    name: 'قسط القرض الشخصي (Personal Loan EMI)',
+    amount: 25.00,
+    dueDay: 28,
+    category: 'loans',
+    isPaid: false,
+    autoPay: true,
+    notes: 'قسط شهري بنكي مستحق',
+  },
+];
+

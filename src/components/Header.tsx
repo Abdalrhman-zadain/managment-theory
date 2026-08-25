@@ -8,7 +8,9 @@ import {
   Code2, 
   Sparkles,
   Info,
-  Layers
+  Layers,
+  Printer,
+  FileText
 } from 'lucide-react';
 import { CurrencyCode } from '../types';
 import { CURRENCIES } from '../constants/currencies';
@@ -23,6 +25,7 @@ interface HeaderProps {
   onOpenAddTransaction: () => void;
   onOpenDevSpec: () => void;
   onOpenInfographic: () => void;
+  onOpenFinancialReport: () => void;
   onResetData: () => void;
   healthScore: number;
 }
@@ -36,6 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenAddTransaction,
   onOpenDevSpec,
   onOpenInfographic,
+  onOpenFinancialReport,
   onResetData,
   healthScore,
 }) => {
@@ -51,6 +55,13 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="hidden md:inline text-gray-400">• {t.goldenQuote}</span>
         </div>
         <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            onClick={onOpenFinancialReport}
+            className="flex items-center gap-1 text-emerald-400 hover:text-white bg-neutral-800 hover:bg-neutral-700 px-2.5 py-1 rounded-md text-xs transition-colors cursor-pointer"
+          >
+            <FileText className="w-3.5 h-3.5 text-emerald-400" />
+            <span>{language === 'ar' ? 'تقرير التدقيق (PDF)' : 'Audit Report (PDF)'}</span>
+          </button>
           <button
             onClick={onOpenInfographic}
             className="flex items-center gap-1 text-gray-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 px-2.5 py-1 rounded-md text-xs transition-colors cursor-pointer"

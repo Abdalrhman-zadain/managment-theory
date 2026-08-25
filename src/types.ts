@@ -67,3 +67,38 @@ export interface RuleCheckStatus {
   actionRecommendationAr: string;
   actionRecommendationEn: string;
 }
+
+export type DebtStrategy = 'snowball' | 'avalanche';
+
+export interface DebtItem {
+  id: string;
+  name: string;
+  totalBalance: number;
+  currentBalance: number;
+  interestRate: number; // annual % (e.g. 5.5)
+  minimumPayment: number;
+  dueDateDay?: number; // 1-31
+  creditor?: string;
+  notes?: string;
+  dateCreated: string;
+}
+
+export interface PersonalSubBudget {
+  id: string;
+  categoryKey: string; // e.g., 'food', 'clothing', 'hobbies', 'entertainment', 'travel', 'other'
+  customName?: string;
+  monthlyCap: number;
+}
+
+export interface RecurringBill {
+  id: string;
+  name: string;
+  amount: number;
+  dueDay: number; // 1-31
+  category: 'rent' | 'utilities' | 'loans' | 'installments' | 'family' | 'insurance' | 'subscription';
+  isPaid: boolean;
+  paidDate?: string;
+  autoPay?: boolean;
+  notes?: string;
+}
+

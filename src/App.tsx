@@ -9,7 +9,11 @@ import {
   Code2, 
   Info,
   Sparkles,
-  Award
+  Award,
+  Flame,
+  SlidersHorizontal,
+  Calendar,
+  FileText
 } from 'lucide-react';
 import { 
   CurrencyCode, 
@@ -17,16 +21,22 @@ import {
   IncomeSource, 
   Transaction, 
   ObligationItem, 
-  InvestmentAsset 
+  InvestmentAsset,
+  DebtItem,
+  PersonalSubBudget,
+  RecurringBill
 } from './types';
 import { TRANSLATIONS } from './constants/translations';
 import { 
   INITIAL_INCOME_SOURCES, 
   INITIAL_TRANSACTIONS, 
   INITIAL_OBLIGATIONS, 
-  INITIAL_INVESTMENTS 
+  INITIAL_INVESTMENTS,
+  INITIAL_DEBTS,
+  INITIAL_SUB_BUDGETS,
+  INITIAL_RECURRING_BILLS
 } from './constants/initialData';
-import { auditSixRules } from './lib/formatters';
+import { auditSixRules, calculateThirds } from './lib/formatters';
 
 // Components
 import { Header } from './components/Header';
@@ -40,6 +50,10 @@ import { AddTransactionModal } from './components/AddTransactionModal';
 import { AddIncomeModal } from './components/AddIncomeModal';
 import { PrismaNestSpecModal } from './components/PrismaNestSpecModal';
 import { InfographicModal } from './components/InfographicModal';
+import { DebtPlanner } from './components/DebtPlanner';
+import { SubBudgetAllocator } from './components/SubBudgetAllocator';
+import { RecurringBillsTracker } from './components/RecurringBillsTracker';
+import { FinancialReportModal } from './components/FinancialReportModal';
 
 export default function App() {
   // Language & Currency State
@@ -48,7 +62,7 @@ export default function App() {
 
   // Navigation Tab State
   const [currentNav, setCurrentNav] = useState<
-    'dashboard' | 'income' | 'vaults' | 'rules' | 'simulator' | 'transactions'
+    'dashboard' | 'income' | 'vaults' | 'rules' | 'simulator' | 'transactions' | 'debt_planner' | 'sub_budgets' | 'recurring_bills'
   >('dashboard');
   const [selectedVaultTab, setSelectedVaultTab] = useState<ThirdCategory>('personal');
 
@@ -73,12 +87,28 @@ export default function App() {
     return saved ? JSON.parse(saved) : INITIAL_INVESTMENTS;
   });
 
+  const [debts, setDebts] = useState<DebtItem[]>(() => {
+    const saved = localStorage.getItem('thuluth_debts');
+    return saved ? JSON.parse(saved) : INITIAL_DEBTS;
+  });
+
+  const [subBudgets, setSubBudgets] = useState<PersonalSubBudget[]>(() => {
+    const saved = localStorage.getItem('thuluth_sub_budgets');
+    return saved ? JSON.parse(saved) : INITIAL_SUB_BUDGETS;
+  });
+
+  const [recurringBills, setRecurringBills] = useState<RecurringBill[]>(() => {
+    const saved = localStorage.getItem('thuluth_recurring_bills');
+    return saved ? JSON.parse(saved) : INITIAL_RECURRING_BILLS;
+  });
+
   // Modals state
   const [isAddTxOpen, setIsAddTxOpen] = useState(false);
   const [txDefaultThird, setTxDefaultThird] = useState<ThirdCategory>('personal');
   const [isAddIncomeOpen, setIsAddIncomeOpen] = useState(false);
   const [isDevSpecOpen, setIsDevSpecOpen] = useState(false);
   const [isInfographicOpen, setIsInfographicOpen] = useState(false);
+  const [isReportOpen, setIsReportOpen] = useState(false);
 
   // Sync with localStorage
   useEffect(() => {
@@ -97,6 +127,18 @@ export default function App() {
     localStorage.setItem('thuluth_investments', JSON.stringify(investments));
   }, [investments]);
 
+  useEffect(() => {
+    localStorage.setItem('thuluth_debts', JSON.stringify(debts));
+  }, [debts]);
+
+  useEffect(() => {
+    localStorage.setItem('thuluth_sub_budgets', JSON.stringify(subBudgets));
+  }, [subBudgets]);
+
+  useEffect(() => {
+    localStorage.setItem('thuluth_recurring_bills', JSON.stringify(recurringBills));
+  }, [recurringBills]);
+
   // Adjust document HTML direction & lang
   useEffect(() => {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -108,6 +150,20 @@ export default function App() {
     () => incomeSources.reduce((sum, s) => sum + s.amount, 0),
     [incomeSources]
   );
+
+  const thirds = useMemo(() => calculateThirds(totalIncome), [totalIncome]);
+
+  const obligationsPaid = useMemo(() => {
+    return transactions
+      .filter((t) => t.third === 'obligations')
+      .reduce((sum, tx) => sum + tx.amount, 0);
+  }, [transactions]);
+
+  const obligationsSurplus = Math.max(0, thirds.obligations - obligationsPaid);
+
+  const personalTransactions = useMemo(() => {
+    return transactions.filter((t) => t.third === 'personal');
+  }, [transactions]);
 
   const rulesAudit = useMemo(
     () => auditSixRules(totalIncome, transactions, obligations, investments, language),
@@ -121,6 +177,9 @@ export default function App() {
       setTransactions(INITIAL_TRANSACTIONS);
       setObligations(INITIAL_OBLIGATIONS);
       setInvestments(INITIAL_INVESTMENTS);
+      setDebts(INITIAL_DEBTS);
+      setSubBudgets(INITIAL_SUB_BUDGETS);
+      setRecurringBills(INITIAL_RECURRING_BILLS);
     }
   };
 
@@ -168,6 +227,7 @@ export default function App() {
         onOpenAddTransaction={() => handleOpenAddTransaction('personal')}
         onOpenDevSpec={() => setIsDevSpecOpen(true)}
         onOpenInfographic={() => setIsInfographicOpen(true)}
+        onOpenFinancialReport={() => setIsReportOpen(true)}
         onResetData={handleResetDemoData}
         healthScore={rulesAudit.score}
       />
@@ -211,6 +271,48 @@ export default function App() {
           >
             <Layers className="w-4 h-4" />
             <span>{language === 'ar' ? 'الأوعية الثلاثة بالتفصيل' : 'The 3 Dedicated Vaults'}</span>
+          </button>
+
+          <button
+            onClick={() => setCurrentNav('debt_planner')}
+            className={`flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              currentNav === 'debt_planner'
+                ? 'bg-black text-white shadow-xs'
+                : 'text-gray-600 hover:text-black hover:bg-gray-50'
+            }`}
+          >
+            <Flame className="w-4 h-4 text-amber-500" />
+            <span>{t.debtPlannerTab}</span>
+            <span className="text-[10px] bg-amber-50 text-amber-800 border border-amber-200 px-1.5 py-0.2 rounded-md font-bold">
+              {debts.length}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setCurrentNav('sub_budgets')}
+            className={`flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              currentNav === 'sub_budgets'
+                ? 'bg-black text-white shadow-xs'
+                : 'text-gray-600 hover:text-black hover:bg-gray-50'
+            }`}
+          >
+            <SlidersHorizontal className="w-4 h-4 text-indigo-500" />
+            <span>{t.subBudgetsTab}</span>
+          </button>
+
+          <button
+            onClick={() => setCurrentNav('recurring_bills')}
+            className={`flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              currentNav === 'recurring_bills'
+                ? 'bg-black text-white shadow-xs'
+                : 'text-gray-600 hover:text-black hover:bg-gray-50'
+            }`}
+          >
+            <Calendar className="w-4 h-4 text-sky-500" />
+            <span>{t.recurringBillsTab}</span>
+            <span className="text-[10px] bg-sky-50 text-sky-800 border border-sky-200 px-1.5 py-0.2 rounded-md font-bold">
+              {recurringBills.filter((b) => !b.isPaid).length} {language === 'ar' ? 'مستحق' : 'due'}
+            </span>
           </button>
 
           <button
@@ -317,12 +419,56 @@ export default function App() {
             transactions={transactions}
             obligations={obligations}
             investments={investments}
+            debts={debts}
+            subBudgets={subBudgets}
+            recurringBills={recurringBills}
             onUpdateObligations={setObligations}
             onUpdateInvestments={setInvestments}
+            onUpdateDebts={setDebts}
+            onUpdateSubBudgets={setSubBudgets}
+            onUpdateRecurringBills={setRecurringBills}
+            onAddTransaction={handleAddTransaction}
             onOpenAddTransaction={handleOpenAddTransaction}
             currency={currency}
             language={language}
           />
+        )}
+
+        {currentNav === 'debt_planner' && (
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-xs p-6">
+            <DebtPlanner
+              debts={debts}
+              onUpdateDebts={setDebts}
+              obligationsSurplus={obligationsSurplus}
+              currency={currency}
+              language={language}
+            />
+          </div>
+        )}
+
+        {currentNav === 'sub_budgets' && (
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-xs p-6">
+            <SubBudgetAllocator
+              subBudgets={subBudgets}
+              onUpdateSubBudgets={setSubBudgets}
+              personalThirdAllowance={thirds.personal}
+              personalTransactions={personalTransactions}
+              currency={currency}
+              language={language}
+            />
+          </div>
+        )}
+
+        {currentNav === 'recurring_bills' && (
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-xs p-6">
+            <RecurringBillsTracker
+              bills={recurringBills}
+              onUpdateBills={setRecurringBills}
+              onAddTransaction={handleAddTransaction}
+              currency={currency}
+              language={language}
+            />
+          </div>
         )}
 
         {currentNav === 'rules' && (
@@ -362,6 +508,14 @@ export default function App() {
             <span>{t.appSubtitle}</span>
           </div>
           <div className="flex items-center gap-4 text-gray-400">
+            <button
+              onClick={() => setIsReportOpen(true)}
+              className="hover:text-black transition-colors cursor-pointer flex items-center gap-1 font-medium text-emerald-700"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>{language === 'ar' ? 'توليد تقرير التدقيق (PDF)' : 'Audit PDF Report'}</span>
+            </button>
+            <span>•</span>
             <button
               onClick={() => setIsInfographicOpen(true)}
               className="hover:text-black transition-colors cursor-pointer"
@@ -406,6 +560,20 @@ export default function App() {
       <InfographicModal
         isOpen={isInfographicOpen}
         onClose={() => setIsInfographicOpen(false)}
+        language={language}
+      />
+
+      <FinancialReportModal
+        isOpen={isReportOpen}
+        onClose={() => setIsReportOpen(false)}
+        incomeSources={incomeSources}
+        transactions={transactions}
+        obligations={obligations}
+        investments={investments}
+        debts={debts}
+        subBudgets={subBudgets}
+        recurringBills={recurringBills}
+        currency={currency}
         language={language}
       />
     </div>
