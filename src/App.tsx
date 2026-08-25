@@ -15,7 +15,9 @@ import {
   Calendar,
   FileText,
   Target,
-  Compass
+  Compass,
+  HeartHandshake,
+  ShieldAlert
 } from 'lucide-react';
 import { 
   CurrencyCode, 
@@ -64,6 +66,11 @@ import { RecurringBillsTracker } from './components/RecurringBillsTracker';
 import { FinancialReportModal } from './components/FinancialReportModal';
 import { SmartGoalsPlanner } from './components/SmartGoalsPlanner';
 import { LifeWheelHolisticGoals } from './components/LifeWheelHolisticGoals';
+import { DataBackupModal } from './components/DataBackupModal';
+import { EmergencyRunwaySimulator } from './components/EmergencyRunwaySimulator';
+import { ZakatCharityCalculator } from './components/ZakatCharityCalculator';
+import { FireCompassPlanner } from './components/FireCompassPlanner';
+import { OnboardingTourModal } from './components/OnboardingTourModal';
 
 export default function App() {
   // Language & Currency State
@@ -72,9 +79,12 @@ export default function App() {
 
   // Navigation Tab State
   const [currentNav, setCurrentNav] = useState<
-    'dashboard' | 'income' | 'vaults' | 'life_domains' | 'smart_goals' | 'debt_planner' | 'sub_budgets' | 'recurring_bills' | 'rules' | 'simulator' | 'transactions'
+    'dashboard' | 'income' | 'vaults' | 'life_domains' | 'smart_goals' | 'debt_planner' | 'sub_budgets' | 'recurring_bills' | 'emergency_runway' | 'zakat_charity' | 'fire_compass' | 'rules' | 'simulator' | 'transactions'
   >('dashboard');
   const [selectedVaultTab, setSelectedVaultTab] = useState<ThirdCategory>('personal');
+
+  // Modals state
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
 
   // Data States with LocalStorage Persistence
   const [incomeSources, setIncomeSources] = useState<IncomeSource[]>(() => {
@@ -134,6 +144,7 @@ export default function App() {
   const [isDevSpecOpen, setIsDevSpecOpen] = useState(false);
   const [isInfographicOpen, setIsInfographicOpen] = useState(false);
   const [isReportOpen, setIsReportOpen] = useState(false);
+  const [isBackupOpen, setIsBackupOpen] = useState(false);
 
   // Sync with localStorage
   useEffect(() => {
@@ -223,6 +234,28 @@ export default function App() {
     }
   };
 
+  const handleRestoreAllData = (data: {
+    incomeSources?: IncomeSource[];
+    transactions?: Transaction[];
+    debts?: DebtItem[];
+    subBudgets?: PersonalSubBudget[];
+    recurringBills?: RecurringBill[];
+    smartGoals?: SmartGoal[];
+    lifeAssessments?: LifeDomainAssessment[];
+    holisticGoals?: HolisticLifeGoal[];
+    currency?: CurrencyCode;
+  }) => {
+    if (data.incomeSources) setIncomeSources(data.incomeSources);
+    if (data.transactions) setTransactions(data.transactions);
+    if (data.debts) setDebts(data.debts);
+    if (data.subBudgets) setSubBudgets(data.subBudgets);
+    if (data.recurringBills) setRecurringBills(data.recurringBills);
+    if (data.smartGoals) setSmartGoals(data.smartGoals);
+    if (data.lifeAssessments) setLifeAssessments(data.lifeAssessments);
+    if (data.holisticGoals) setHolisticGoals(data.holisticGoals);
+    if (data.currency) setCurrency(data.currency);
+  };
+
   const handleAddTransaction = (newTx: Omit<Transaction, 'id'>) => {
     const tx: Transaction = {
       ...newTx,
@@ -268,6 +301,8 @@ export default function App() {
         onOpenDevSpec={() => setIsDevSpecOpen(true)}
         onOpenInfographic={() => setIsInfographicOpen(true)}
         onOpenFinancialReport={() => setIsReportOpen(true)}
+        onOpenBackup={() => setIsBackupOpen(true)}
+        onOpenOnboarding={() => setIsOnboardingOpen(true)}
         onResetData={handleResetDemoData}
         healthScore={rulesAudit.score}
       />
@@ -311,6 +346,42 @@ export default function App() {
           >
             <Layers className="w-4 h-4" />
             <span>{language === 'ar' ? 'الأوعية الثلاثة بالتفصيل' : 'The 3 Dedicated Vaults'}</span>
+          </button>
+
+          <button
+            onClick={() => setCurrentNav('emergency_runway')}
+            className={`flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              currentNav === 'emergency_runway'
+                ? 'bg-black text-white shadow-xs'
+                : 'text-gray-600 hover:text-black hover:bg-gray-50'
+            }`}
+          >
+            <ShieldAlert className="w-4 h-4 text-emerald-500" />
+            <span>{language === 'ar' ? 'مدرج الطوارئ' : 'Emergency Runway'}</span>
+          </button>
+
+          <button
+            onClick={() => setCurrentNav('zakat_charity')}
+            className={`flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              currentNav === 'zakat_charity'
+                ? 'bg-black text-white shadow-xs'
+                : 'text-gray-600 hover:text-black hover:bg-gray-50'
+            }`}
+          >
+            <HeartHandshake className="w-4 h-4 text-emerald-600" />
+            <span>{language === 'ar' ? 'الزكاة والعطاء' : 'Zakat & Sadaqah'}</span>
+          </button>
+
+          <button
+            onClick={() => setCurrentNav('fire_compass')}
+            className={`flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              currentNav === 'fire_compass'
+                ? 'bg-black text-white shadow-xs'
+                : 'text-gray-600 hover:text-black hover:bg-gray-50'
+            }`}
+          >
+            <Compass className="w-4 h-4 text-amber-500" />
+            <span>{language === 'ar' ? 'بوصلة الحرية (FIRE)' : 'FIRE Compass'}</span>
           </button>
 
           <button
@@ -504,6 +575,35 @@ export default function App() {
           />
         )}
 
+        {currentNav === 'emergency_runway' && (
+          <EmergencyRunwaySimulator
+            totalIncome={totalIncome}
+            obligationsThird={thirds.obligations}
+            personalThird={thirds.personal}
+            currency={currency}
+            language={language}
+          />
+        )}
+
+        {currentNav === 'zakat_charity' && (
+          <ZakatCharityCalculator
+            currency={currency}
+            language={language}
+            onAddCharityTransaction={(tx) => handleAddTransaction(tx)}
+          />
+        )}
+
+        {currentNav === 'fire_compass' && (
+          <FireCompassPlanner
+            totalIncome={totalIncome}
+            investmentsThird={thirds.investments}
+            personalThird={thirds.personal}
+            obligationsThird={thirds.obligations}
+            currency={currency}
+            language={language}
+          />
+        )}
+
         {currentNav === 'life_domains' && (
           <div className="bg-white rounded-2xl border border-gray-200 shadow-xs p-6">
             <LifeWheelHolisticGoals
@@ -675,6 +775,32 @@ export default function App() {
         rulesAudit={rulesAudit}
         currency={currency}
         language={language}
+      />
+
+      <DataBackupModal
+        isOpen={isBackupOpen}
+        onClose={() => setIsBackupOpen(false)}
+        incomeSources={incomeSources}
+        transactions={transactions}
+        debts={debts}
+        subBudgets={subBudgets}
+        recurringBills={recurringBills}
+        smartGoals={smartGoals}
+        lifeAssessments={lifeAssessments}
+        holisticGoals={holisticGoals}
+        currency={currency}
+        language={language}
+        onRestoreAllData={handleRestoreAllData}
+      />
+
+      <OnboardingTourModal
+        isOpen={isOnboardingOpen}
+        onClose={() => setIsOnboardingOpen(false)}
+        currency={currency}
+        onChangeCurrency={setCurrency}
+        language={language}
+        onAddInitialIncome={handleAddIncome}
+        totalIncome={totalIncome}
       />
     </div>
   );

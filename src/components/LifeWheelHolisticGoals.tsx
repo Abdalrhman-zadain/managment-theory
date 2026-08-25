@@ -194,6 +194,7 @@ export const LifeWheelHolisticGoals: React.FC<LifeWheelHolisticGoalsProps> = ({
   const [selectedDomainFilter, setSelectedDomainFilter] = useState<LifeDomainKey | 'all'>('all');
   const [isAddGoalModalOpen, setIsAddGoalModalOpen] = useState(false);
   const [preselectedDomain, setPreselectedDomain] = useState<LifeDomainKey>('health_wellness');
+  const [hoveredDomain, setHoveredDomain] = useState<LifeDomainKey | null>(null);
 
   // Form State for new goal
   const [newTitle, setNewTitle] = useState('');
@@ -221,6 +222,65 @@ export const LifeWheelHolisticGoals: React.FC<LifeWheelHolisticGoalsProps> = ({
       highPriorityCount,
     };
   }, [assessments, goals]);
+
+  // Radar Chart Nodes and Polygon Calculation (12-Spoke Polar Coordinates)
+  const radarData = useMemo(() => {
+    const cx = 190;
+    const cy = 190;
+    const maxRadius = 130;
+    const stepCount = 5; // 2, 4, 6, 8, 10
+
+    const nodes = DOMAINS_CONFIG.map((cfg, idx) => {
+      const angle = (idx * 2 * Math.PI) / 12 - Math.PI / 2;
+      const assessment = assessments.find((a) => a.domain === cfg.key) || { satisfactionScore: 5 };
+      const score = Math.max(1, Math.min(10, assessment.satisfactionScore));
+      const r = (score / 10) * maxRadius;
+
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+
+      const labelRadius = maxRadius + 22;
+      const lx = cx + labelRadius * Math.cos(angle);
+      const ly = cy + labelRadius * Math.sin(angle);
+
+      const maxPointX = cx + maxRadius * Math.cos(angle);
+      const maxPointY = cy + maxRadius * Math.sin(angle);
+
+      return {
+        ...cfg,
+        score,
+        angle,
+        x,
+        y,
+        lx,
+        ly,
+        maxPointX,
+        maxPointY,
+      };
+    });
+
+    const polygonPoints = nodes.map((n) => `${n.x.toFixed(1)},${n.y.toFixed(1)}`).join(' ');
+
+    // Sorted rankings
+    const sortedAssessments = [...assessments].sort((a, b) => b.satisfactionScore - a.satisfactionScore);
+    const topFlourishing = sortedAssessments.slice(0, 3);
+    const topFocusNeeded = [...assessments].sort((a, b) => {
+      if (a.priorityLevel === 'high' && b.priorityLevel !== 'high') return -1;
+      if (b.priorityLevel === 'high' && a.priorityLevel !== 'high') return 1;
+      return a.satisfactionScore - b.satisfactionScore;
+    }).slice(0, 3);
+
+    return {
+      cx,
+      cy,
+      maxRadius,
+      stepCount,
+      nodes,
+      polygonPoints,
+      topFlourishing,
+      topFocusNeeded,
+    };
+  }, [assessments]);
 
   // Update a specific domain score or priority
   const handleScoreChange = (domainKey: LifeDomainKey, score: number) => {
@@ -460,6 +520,229 @@ export const LifeWheelHolisticGoals: React.FC<LifeWheelHolisticGoalsProps> = ({
       {/* VIEW 1: Wheel & 12 Dimensions Assessment Grid */}
       {activeTab === 'wheel' && (
         <div className="space-y-6">
+          {/* Visual Interactive Wheel of Life Radar Chart Banner */}
+          <div className="bg-white rounded-3xl border border-gray-200 p-5 sm:p-6 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            {/* SVG Interactive Wheel */}
+            <div className="lg:col-span-6 flex flex-col items-center justify-center relative">
+              <div className="text-center mb-2">
+                <span className="text-xs font-black uppercase tracking-wider text-gray-500">
+                  {language === 'ar' ? 'عجلة التوازن الحياتي الشاملة' : 'Interactive Wheel of Life Balance'}
+                </span>
+                <p className="text-[11px] text-gray-400">
+                  {language === 'ar' ? 'انقر على أي نقطة لتسليط الضوء على البُعد' : 'Hover or click on any spoke to inspect aspect'}
+                </p>
+              </div>
+
+              <div className="relative w-[340px] h-[340px] sm:w-[380px] sm:h-[380px] flex items-center justify-center">
+                <svg viewBox="0 0 380 380" className="w-full h-full select-none overflow-visible">
+                  <defs>
+                    <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="#10b981" stopOpacity="0.05" />
+                    </radialGradient>
+                  </defs>
+
+                  {/* Concentric Grid Circles (levels 2, 4, 6, 8, 10) */}
+                  {[2, 4, 6, 8, 10].map((level) => {
+                    const r = (level / 10) * radarData.maxRadius;
+                    return (
+                      <g key={level}>
+                        <circle
+                          cx={radarData.cx}
+                          cy={radarData.cy}
+                          r={r}
+                          fill="none"
+                          stroke="#e5e7eb"
+                          strokeWidth="1"
+                          strokeDasharray={level < 10 ? '3 3' : 'none'}
+                        />
+                        <text
+                          x={radarData.cx + 4}
+                          y={radarData.cy - r + 3}
+                          fontSize="9"
+                          fill="#9ca3af"
+                          fontWeight="bold"
+                        >
+                          {level}
+                        </text>
+                      </g>
+                    );
+                  })}
+
+                  {/* 12 Spokes */}
+                  {radarData.nodes.map((node) => (
+                    <line
+                      key={node.key}
+                      x1={radarData.cx}
+                      y1={radarData.cy}
+                      x2={node.maxPointX}
+                      y2={node.maxPointY}
+                      stroke={hoveredDomain === node.key ? node.color : '#e5e7eb'}
+                      strokeWidth={hoveredDomain === node.key ? '2' : '1'}
+                      strokeDasharray="2 2"
+                    />
+                  ))}
+
+                  {/* Dynamic Fulfillment Filled Polygon */}
+                  <polygon
+                    points={radarData.polygonPoints}
+                    fill="url(#radarGlow)"
+                    stroke="#10b981"
+                    strokeWidth="2.5"
+                    strokeLinejoin="round"
+                    className="transition-all duration-300"
+                  />
+
+                  {/* Nodes on Polygon */}
+                  {radarData.nodes.map((node) => {
+                    const isHovered = hoveredDomain === node.key;
+                    const dInfo = t.lifeDomains.domains[node.key];
+                    return (
+                      <g
+                        key={node.key}
+                        className="cursor-pointer transition-transform duration-200"
+                        onMouseEnter={() => setHoveredDomain(node.key)}
+                        onMouseLeave={() => setHoveredDomain(null)}
+                        onClick={() => {
+                          const elem = document.getElementById(`domain-card-${node.key}`);
+                          if (elem) elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }}
+                      >
+                        {/* Outer Label / Number Badge */}
+                        <circle
+                          cx={node.lx}
+                          cy={node.ly}
+                          r={isHovered ? 13 : 11}
+                          fill={isHovered ? node.color : '#ffffff'}
+                          stroke={node.color}
+                          strokeWidth="2"
+                          className="shadow-sm transition-all"
+                        />
+                        <text
+                          x={node.lx}
+                          y={node.ly + 3.5}
+                          textAnchor="middle"
+                          fontSize="9"
+                          fontWeight="900"
+                          fill={isHovered ? '#ffffff' : node.color}
+                        >
+                          {node.number}
+                        </text>
+
+                        {/* Vertex Point */}
+                        <circle
+                          cx={node.x}
+                          cy={node.y}
+                          r={isHovered ? 6 : 4}
+                          fill={node.color}
+                          stroke="#ffffff"
+                          strokeWidth="1.5"
+                        />
+                      </g>
+                    );
+                  })}
+
+                  {/* Center Dot */}
+                  <circle cx={radarData.cx} cy={radarData.cy} r="3" fill="#6b7280" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Radar Insights & Domain Quick Stats */}
+            <div className="lg:col-span-6 space-y-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-xs font-bold mb-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{language === 'ar' ? 'تحليل التوازن الشامل' : 'Holistic Balance Breakdown'}</span>
+                </div>
+                <h3 className="text-lg font-black text-gray-900 leading-snug">
+                  {balanceStats.averagePercentage >= 75
+                    ? language === 'ar'
+                      ? '🌟 تناغم حياتي مرتفع وممتاز'
+                      : '🌟 High Life Harmony & Fulfillment'
+                    : balanceStats.averagePercentage >= 50
+                    ? language === 'ar'
+                      ? '⚖️ توازن معتدل مع فرص للتطوير'
+                      : '⚖️ Moderate Balance with Growth Potential'
+                    : language === 'ar'
+                    ? '⚠️ يحتاج إلى إعادة توجيه الطاقة والتركيز'
+                    : '⚠️ Requires Energy Realignment & Focus'}
+                </h3>
+                <p className="text-xs text-gray-600 leading-relaxed mt-1">
+                  {language === 'ar'
+                    ? 'عجلة الحياة لا تدور بسلاسة إذا كان أحد الأضلاع قصيراً جداً. الهدف ليس الوصول لـ 10 في كل شيء معاً، بل تجنب الفجوات الحادة وتحقيق نمو متوازن مستدام.'
+                    : 'The wheel does not roll smoothly with flat edges. The goal is not perfection everywhere simultaneously, but eliminating severe deficits through balanced third-rule planning.'}
+                </p>
+              </div>
+
+              {/* Top Flourishing vs Top Focus Areas */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {/* Top Flourishing */}
+                <div className="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+                  <div className="text-[11px] font-bold text-emerald-900 flex items-center gap-1">
+                    <Award className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>{language === 'ar' ? 'أعلى 3 أبعاد ازدهاراً:' : 'Top 3 Flourishing Domains:'}</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {radarData.topFlourishing.map((item) => {
+                      const cfg = DOMAINS_CONFIG.find((c) => c.key === item.domain)!;
+                      const dInfo = t.lifeDomains.domains[item.domain];
+                      return (
+                        <div
+                          key={item.domain}
+                          className="flex items-center justify-between text-xs bg-white/80 p-1.5 rounded-lg border border-emerald-100"
+                        >
+                          <div className="flex items-center gap-1.5 truncate max-w-[140px]">
+                            <cfg.icon className="w-3 h-3 text-emerald-700 shrink-0" />
+                            <span className="font-semibold text-gray-800 truncate">
+                              {dInfo.name.split('(')[0]}
+                            </span>
+                          </div>
+                          <span className="font-black text-emerald-700 text-xs">
+                            {item.satisfactionScore}/10
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Focus Needed */}
+                <div className="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-2">
+                  <div className="text-[11px] font-bold text-rose-900 flex items-center gap-1">
+                    <Target className="w-3.5 h-3.5 text-rose-600" />
+                    <span>{language === 'ar' ? 'أبعاد تحت التركيز العاجل:' : 'Focus Priority Domains:'}</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {radarData.topFocusNeeded.map((item) => {
+                      const cfg = DOMAINS_CONFIG.find((c) => c.key === item.domain)!;
+                      const dInfo = t.lifeDomains.domains[item.domain];
+                      return (
+                        <div
+                          key={item.domain}
+                          className="flex items-center justify-between text-xs bg-white/80 p-1.5 rounded-lg border border-rose-100"
+                        >
+                          <div className="flex items-center gap-1.5 truncate max-w-[140px]">
+                            <cfg.icon className="w-3 h-3 text-rose-700 shrink-0" />
+                            <span className="font-semibold text-gray-800 truncate">
+                              {dInfo.name.split('(')[0]}
+                            </span>
+                          </div>
+                          <button
+                            onClick={() => handleOpenAddGoalForDomain(item.domain)}
+                            className="text-[10px] font-bold text-rose-800 hover:text-white hover:bg-rose-600 px-1.5 py-0.5 rounded-md transition-all cursor-pointer"
+                          >
+                            + {language === 'ar' ? 'هدف' : 'Goal'}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {DOMAINS_CONFIG.map((cfg) => {
               const dInfo = t.lifeDomains.domains[cfg.key];
@@ -471,11 +754,15 @@ export const LifeWheelHolisticGoals: React.FC<LifeWheelHolisticGoalsProps> = ({
               };
               const domainGoals = goals.filter((g) => g.domain === cfg.key);
               const completedCount = domainGoals.filter((g) => g.isCompleted).length;
+              const isHovered = hoveredDomain === cfg.key;
 
               return (
                 <div
+                  id={`domain-card-${cfg.key}`}
                   key={cfg.key}
-                  className={`p-5 rounded-2xl border ${cfg.borderColor} ${cfg.bgColor} shadow-xs transition-all hover:shadow-md flex flex-col justify-between space-y-4`}
+                  className={`p-5 rounded-2xl border ${cfg.borderColor} ${cfg.bgColor} shadow-xs transition-all duration-200 hover:shadow-md ${
+                    isHovered ? 'ring-2 ring-black scale-[1.01]' : ''
+                  } flex flex-col justify-between space-y-4`}
                 >
                   {/* Card Header */}
                   <div className="space-y-2">

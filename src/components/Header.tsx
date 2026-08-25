@@ -10,7 +10,8 @@ import {
   Info,
   Layers,
   Printer,
-  FileText
+  FileText,
+  Database
 } from 'lucide-react';
 import { CurrencyCode } from '../types';
 import { CURRENCIES } from '../constants/currencies';
@@ -26,6 +27,8 @@ interface HeaderProps {
   onOpenDevSpec: () => void;
   onOpenInfographic: () => void;
   onOpenFinancialReport: () => void;
+  onOpenBackup: () => void;
+  onOpenOnboarding: () => void;
   onResetData: () => void;
   healthScore: number;
 }
@@ -40,6 +43,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenDevSpec,
   onOpenInfographic,
   onOpenFinancialReport,
+  onOpenBackup,
+  onOpenOnboarding,
   onResetData,
   healthScore,
 }) => {
@@ -55,6 +60,13 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="hidden md:inline text-gray-400">• {t.goldenQuote}</span>
         </div>
         <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            onClick={onOpenOnboarding}
+            className="flex items-center gap-1 text-amber-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 px-2.5 py-1 rounded-md text-xs transition-colors cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span>{language === 'ar' ? 'الجولة التعريفية' : 'Guided Tour'}</span>
+          </button>
           <button
             onClick={onOpenFinancialReport}
             className="flex items-center gap-1 text-emerald-400 hover:text-white bg-neutral-800 hover:bg-neutral-700 px-2.5 py-1 rounded-md text-xs transition-colors cursor-pointer"
@@ -123,6 +135,16 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Languages className="w-3.5 h-3.5 text-gray-500" />
             <span>{language === 'ar' ? 'English' : 'العربية'}</span>
+          </button>
+
+          {/* Data Backup & Restore */}
+          <button
+            onClick={onOpenBackup}
+            className="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors cursor-pointer"
+            title={language === 'ar' ? 'النسخ الاحتياطي وتصدير البيانات' : 'Data Backup & Export'}
+          >
+            <Database className="w-3.5 h-3.5 text-gray-600" />
+            <span className="hidden md:inline">{language === 'ar' ? 'النسخ الاحتياطي' : 'Backup'}</span>
           </button>
 
           {/* Reset Demo Data */}

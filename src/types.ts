@@ -176,3 +176,26 @@ export interface HolisticLifeGoal {
   keyBenefits?: string;
 }
 
+export interface ZakatCalculationInput {
+  cashInHand: number;
+  bankBalances: number;
+  stocksTradingValue: number;
+  goldSilverValue: number;
+  businessGoods: number;
+  receivablesLoansOwed: number;
+  deductibleImmediateDebts: number;
+  goldPricePerGram: number; // For Nisab calculation (85g gold)
+  silverPricePerGram: number; // (595g silver)
+  nisabStandard: 'gold' | 'silver';
+}
+
+export interface FirePlanningInput {
+  currentInvestedAssets: number;
+  monthlyInvestment: number;
+  annualReturnRate: number; // in %
+  annualInflationRate: number; // in %
+  safeWithdrawalRate: number; // in % (usually 3.5% or 4%)
+  desiredMonthlySpend: number;
+  fireType: 'lean' | 'standard' | 'fat' | 'coast';
+}
+

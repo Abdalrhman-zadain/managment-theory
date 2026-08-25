@@ -22,6 +22,9 @@ export const TRANSLATIONS = {
     financialReportTab: 'تقرير الأداء المالي (PDF)',
     smartGoalsTab: 'الأهداف الذكية SMART',
     lifeDomainsTab: 'أبعاد الحياة الـ 12',
+    emergencyRunwayTab: 'محاكي مدرج الطوارئ',
+    zakatCharityTab: 'حاسبة الزكاة والصدقات',
+    fireCompassTab: 'بوصلة التقاعد والحرية FIRE',
 
     // 12 Key Aspects of Life (Life Wheel & Holistic Domains)
     lifeDomains: {
@@ -405,6 +408,9 @@ export const TRANSLATIONS = {
     financialReportTab: 'Financial Audit Report (PDF)',
     smartGoalsTab: 'SMART Goals Engine',
     lifeDomainsTab: '12 Life Domains',
+    emergencyRunwayTab: 'Emergency Runway Simulator',
+    zakatCharityTab: 'Zakat & Charity Calculator',
+    fireCompassTab: 'FIRE & Retirement Compass',
 
     // 12 Key Aspects of Life (Life Wheel & Holistic Domains)
     lifeDomains: {
