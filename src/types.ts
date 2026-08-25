@@ -102,3 +102,41 @@ export interface RecurringBill {
   notes?: string;
 }
 
+export type SmartGoalCategory = 
+  | 'emergency_fund' 
+  | 'debt_freedom' 
+  | 'investment_asset' 
+  | 'passive_income' 
+  | 'skill_development' 
+  | 'major_purchase';
+
+export interface SmartGoal {
+  id: string;
+  title: string;
+  // S - Specific
+  specificGoal: string;
+  category: SmartGoalCategory;
+  thirdVault: ThirdCategory | 'general';
+  
+  // M - Measurable
+  targetAmount: number;
+  currentAmount: number;
+  unitLabel?: string; // e.g. JOD / shares / %
+  
+  // A - Achievable
+  monthlyContribution: number;
+  achievablePlan: string;
+  
+  // R - Relevant (Realistic)
+  relevanceRationale: string;
+  ruleAlignment: number; // 1 to 6 (Rule #1, #2, #3, #4, #5, #6)
+  
+  // T - Time-Bound
+  startDate: string;
+  targetDeadline: string; // YYYY-MM-DD
+  
+  // Status
+  isCompleted: boolean;
+  completedDate?: string;
+}
+

@@ -13,7 +13,8 @@ import {
   Flame,
   SlidersHorizontal,
   Calendar,
-  FileText
+  FileText,
+  Target
 } from 'lucide-react';
 import { 
   CurrencyCode, 
@@ -24,7 +25,8 @@ import {
   InvestmentAsset,
   DebtItem,
   PersonalSubBudget,
-  RecurringBill
+  RecurringBill,
+  SmartGoal
 } from './types';
 import { TRANSLATIONS } from './constants/translations';
 import { 
@@ -34,7 +36,8 @@ import {
   INITIAL_INVESTMENTS,
   INITIAL_DEBTS,
   INITIAL_SUB_BUDGETS,
-  INITIAL_RECURRING_BILLS
+  INITIAL_RECURRING_BILLS,
+  INITIAL_SMART_GOALS
 } from './constants/initialData';
 import { auditSixRules, calculateThirds } from './lib/formatters';
 
@@ -54,6 +57,7 @@ import { DebtPlanner } from './components/DebtPlanner';
 import { SubBudgetAllocator } from './components/SubBudgetAllocator';
 import { RecurringBillsTracker } from './components/RecurringBillsTracker';
 import { FinancialReportModal } from './components/FinancialReportModal';
+import { SmartGoalsPlanner } from './components/SmartGoalsPlanner';
 
 export default function App() {
   // Language & Currency State
@@ -62,7 +66,7 @@ export default function App() {
 
   // Navigation Tab State
   const [currentNav, setCurrentNav] = useState<
-    'dashboard' | 'income' | 'vaults' | 'rules' | 'simulator' | 'transactions' | 'debt_planner' | 'sub_budgets' | 'recurring_bills'
+    'dashboard' | 'income' | 'vaults' | 'smart_goals' | 'debt_planner' | 'sub_budgets' | 'recurring_bills' | 'rules' | 'simulator' | 'transactions'
   >('dashboard');
   const [selectedVaultTab, setSelectedVaultTab] = useState<ThirdCategory>('personal');
 
@@ -102,6 +106,11 @@ export default function App() {
     return saved ? JSON.parse(saved) : INITIAL_RECURRING_BILLS;
   });
 
+  const [smartGoals, setSmartGoals] = useState<SmartGoal[]>(() => {
+    const saved = localStorage.getItem('thuluth_smart_goals');
+    return saved ? JSON.parse(saved) : INITIAL_SMART_GOALS;
+  });
+
   // Modals state
   const [isAddTxOpen, setIsAddTxOpen] = useState(false);
   const [txDefaultThird, setTxDefaultThird] = useState<ThirdCategory>('personal');
@@ -138,6 +147,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('thuluth_recurring_bills', JSON.stringify(recurringBills));
   }, [recurringBills]);
+
+  useEffect(() => {
+    localStorage.setItem('thuluth_smart_goals', JSON.stringify(smartGoals));
+  }, [smartGoals]);
 
   // Adjust document HTML direction & lang
   useEffect(() => {
@@ -180,6 +193,7 @@ export default function App() {
       setDebts(INITIAL_DEBTS);
       setSubBudgets(INITIAL_SUB_BUDGETS);
       setRecurringBills(INITIAL_RECURRING_BILLS);
+      setSmartGoals(INITIAL_SMART_GOALS);
     }
   };
 
@@ -271,6 +285,21 @@ export default function App() {
           >
             <Layers className="w-4 h-4" />
             <span>{language === 'ar' ? 'الأوعية الثلاثة بالتفصيل' : 'The 3 Dedicated Vaults'}</span>
+          </button>
+
+          <button
+            onClick={() => setCurrentNav('smart_goals')}
+            className={`flex items-center gap-2 py-2 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              currentNav === 'smart_goals'
+                ? 'bg-black text-white shadow-xs'
+                : 'text-gray-600 hover:text-black hover:bg-gray-50'
+            }`}
+          >
+            <Target className="w-4 h-4 text-rose-500" />
+            <span>{t.smartGoalsTab}</span>
+            <span className="text-[10px] bg-rose-50 text-rose-800 border border-rose-200 px-1.5 py-0.2 rounded-md font-bold">
+              {smartGoals.filter((g) => !g.isCompleted).length}
+            </span>
           </button>
 
           <button
@@ -432,6 +461,17 @@ export default function App() {
             currency={currency}
             language={language}
           />
+        )}
+
+        {currentNav === 'smart_goals' && (
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-xs p-6">
+            <SmartGoalsPlanner
+              goals={smartGoals}
+              onUpdateGoals={setSmartGoals}
+              currency={currency}
+              language={language}
+            />
+          </div>
         )}
 
         {currentNav === 'debt_planner' && (
